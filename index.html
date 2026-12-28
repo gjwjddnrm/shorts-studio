@@ -147,6 +147,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] text-slate-500">완성된 예시 열기 (키 없이 사용):</span>
+            <button type="button" onclick="loadSample('chair')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition">막장: 며느리가 새 회장</button>
             <button type="button" onclick="loadSample('dad')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition">아빠의 답장</button>
             <button type="button" onclick="loadSample('office')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition">내 기획안 훔쳐간 팀장</button>
           </div>
@@ -684,7 +685,102 @@
         "pinnedComment": "여러분 부모님은 카톡 답장을 어떻게 보내시나요?\n오늘은 먼저 안부 한 통 보내보세요."
       }
     };
-    const SAMPLES = { dad: STORY_DAD, office: DEFAULT_DATA };
+    const STORY_CHAIR = {
+      "title": "구박하던 며느리가 회사 새 회장이었다",
+      "style": "한국 드라마 실사",
+      "characters": [
+        {
+          "name": "한서연",
+          "role": "32세 며느리, 숨은 새 회장",
+          "voiceTone": "차분하고 또렷한 30대 여성, 화내지 않고 낮게",
+          "visualKR": "32세 한국인 여성, 침착한 눈빛, 긴 생머리. 집: 베이지 가디건과 흰 블라우스, 회사: 아이보리 정장과 진주 귀걸이",
+          "visualEN": "32-year-old Korean woman, calm intelligent eyes, long straight black hair. At home: low ponytail, plain beige cardigan over a white blouse. At the company: hair down, tailored ivory pantsuit and small pearl earrings"
+        },
+        {
+          "name": "최 여사",
+          "role": "62세 시어머니, 회사 이사",
+          "voiceTone": "날카롭고 거만한 60대 여성, 5장면부터 떨리는 목소리",
+          "visualKR": "62세 한국인 여성, 매서운 눈매, 짧은 갈색 파마머리, 버건디 트위드 재킷, 진주 목걸이와 굵은 금반지",
+          "visualEN": "62-year-old Korean woman, sharp haughty eyes, short permed dark brown hair, burgundy tweed jacket, pearl necklace and heavy gold rings"
+        },
+        {
+          "name": "강준호",
+          "role": "35세 남편",
+          "voiceTone": "부드럽지만 단호한 30대 남성",
+          "visualKR": "35세 한국인 남성, 순한 인상, 단정한 짧은 머리, 네이비 정장과 하늘색 넥타이",
+          "visualEN": "35-year-old Korean man, gentle face, neat short black hair, navy suit and light blue tie"
+        }
+      ],
+      "scenes": [
+        {
+          "sceneNumber": 1,
+          "timeRange": "0~5초 (후킹)",
+          "speaker": "최 여사",
+          "description": "거실에서 며느리 앞에 돈 봉투를 던지는 시어머니",
+          "dialogue": "가난한 집 딸 주제에. 이 돈 받고 내 아들 옆에서 사라져.",
+          "imagePromptEN": "Photorealistic Korean TV drama still cut, vertical 9:16 aspect ratio, no text, no speech bubbles. In a luxurious Korean living room, a 62-year-old Korean woman, sharp haughty eyes, short permed dark brown hair, burgundy tweed jacket, pearl necklace and heavy gold rings, sitting on a leather sofa, tossing a thick plain white envelope onto a marble table with contempt. In the blurred foreground, a 32-year-old Korean woman, calm intelligent eyes, long straight black hair tied in a low ponytail, plain beige cardigan over a white blouse, seen from behind. Cold dramatic lighting, shallow depth of field.",
+          "motionPromptEN": "Quick push-in toward the older woman's face as the envelope slides across the marble table, she leans back with a scornful smirk, subtle realistic acting."
+        },
+        {
+          "sceneNumber": 2,
+          "timeRange": "5~14초 (갈등)",
+          "speaker": "최 여사",
+          "description": "부엌에서 설거지하는 며느리를 무시하는 시어머니",
+          "dialogue": "오늘 회사에 새 회장님 오신다. 넌 부엌에서 나오지도 마. 창피하니까.",
+          "imagePromptEN": "Photorealistic Korean TV drama still cut, vertical 9:16 aspect ratio, no text, no speech bubbles. In a large modern Korean kitchen, a 32-year-old Korean woman, calm intelligent eyes, long straight black hair tied in a low ponytail, plain beige cardigan over a white blouse, washing dishes with lowered eyes. Behind her in the doorway, a 62-year-old Korean woman, sharp haughty eyes, short permed dark brown hair, burgundy tweed jacket, pearl necklace and heavy gold rings, arms crossed, looking down on her. Cool morning light.",
+          "motionPromptEN": "Slow dolly from the running water up to the young woman's calm face, the older woman turns and walks away in the background."
+        },
+        {
+          "sceneNumber": 3,
+          "timeRange": "14~22초 (복선)",
+          "speaker": "한서연",
+          "description": "혼자 남아 고무장갑을 벗고 전화를 받는 서연",
+          "dialogue": "네, 인수 절차 끝났죠? ...오늘 취임식, 제가 직접 가겠습니다.",
+          "imagePromptEN": "Photorealistic Korean TV drama still cut, vertical 9:16 aspect ratio, no text, no speech bubbles. Close-up of a 32-year-old Korean woman, calm intelligent eyes, long straight black hair tied in a low ponytail, plain beige cardigan over a white blouse, alone in a kitchen, holding a phone to her ear, yellow rubber gloves lying beside the sink, her expression changing from meek to confident, a single beam of window light across her eyes, tense foreshadowing mood.",
+          "motionPromptEN": "Slow push-in on her face, she slowly raises her eyes and a faint confident smile appears, window light brightens slightly."
+        },
+        {
+          "sceneNumber": 4,
+          "timeRange": "22~33초 (반전)",
+          "speaker": "한서연 & 최 여사",
+          "description": "회의실 문이 열리고 정장 차림으로 들어오는 서연, 얼어붙은 시어머니",
+          "dialogue": "안녕하세요. 새 회장, 한서연입니다. / ...네가 왜 거기서 나와?",
+          "imagePromptEN": "Photorealistic Korean TV drama still cut, vertical 9:16 aspect ratio, no text, no speech bubbles. Low-angle shot of a sleek corporate boardroom, double doors wide open with bright light behind. A 32-year-old Korean woman, calm intelligent eyes, long straight black hair worn down neatly, tailored ivory pantsuit and small pearl earrings, walking in with confidence. In the foreground, a 62-year-old Korean woman, sharp haughty eyes, short permed dark brown hair, burgundy tweed jacket, pearl necklace and heavy gold rings, seated at the table, frozen in shock with wide eyes. Executives in dark suits bow in the background.",
+          "motionPromptEN": "Smooth slow-motion tracking shot as the young woman walks in confidently, the older woman slowly rises from her chair, mouth trembling."
+        },
+        {
+          "sceneNumber": 5,
+          "timeRange": "33~44초 (위기)",
+          "speaker": "최 여사 & 한서연",
+          "description": "억지로 웃으며 매달리는 시어머니, 돈 봉투를 돌려주는 서연",
+          "dialogue": "며, 며늘아... 우리 가족이잖니? / 가족이요? 아침에 주신 봉투, 돌려드릴게요.",
+          "imagePromptEN": "Photorealistic Korean TV drama still cut, vertical 9:16 aspect ratio, no text, no speech bubbles. In a corporate boardroom, a 32-year-old Korean woman, calm intelligent eyes, long straight black hair worn down neatly, tailored ivory pantsuit and small pearl earrings, calmly placing a thick plain white envelope on the glossy table. Across from her, a 62-year-old Korean woman, sharp haughty eyes, short permed dark brown hair, burgundy tweed jacket, pearl necklace and heavy gold rings, forcing a nervous smile, sweat on her forehead, hands clasped pleadingly. High contrast cinematic lighting.",
+          "motionPromptEN": "Camera tilts from the envelope sliding on the table up to the older woman's nervous face, her forced smile slowly collapses, restrained realistic acting."
+        },
+        {
+          "sceneNumber": 6,
+          "timeRange": "44~57초 (사이다)",
+          "speaker": "한서연 & 강준호",
+          "description": "시어머니의 해임을 알리는 서연, 아내 옆에 서는 남편",
+          "dialogue": "퇴직금에 보태세요. 최 이사님, 오늘부로 해임입니다. / 어머니, 전 처음부터 알고 있었어요.",
+          "imagePromptEN": "Photorealistic Korean TV drama still cut, vertical 9:16 aspect ratio, no text, no speech bubbles. Wide shot of a bright corporate boardroom with city view windows. A 32-year-old Korean woman, calm intelligent eyes, long straight black hair worn down neatly, tailored ivory pantsuit and small pearl earrings, standing tall at the head of the table. Beside her a 35-year-old Korean man, gentle face, neat short black hair, navy suit and light blue tie, standing firmly on her side. In front of them, a 62-year-old Korean woman, sharp haughty eyes, short permed dark brown hair, burgundy tweed jacket, pearl necklace and heavy gold rings, slumped in a chair in despair.",
+          "motionPromptEN": "Slow cinematic push-in toward the couple standing side by side, the husband steps next to his wife, the older woman drops her head in the foreground."
+        }
+      ],
+      "vrewPureScript": "가난한 집 딸 주제에. 이 돈 받고 내 아들 옆에서 사라져.\n오늘 회사에 새 회장님 오신다.\n넌 부엌에서 나오지도 마. 창피하니까.\n네, 인수 절차 끝났죠?\n오늘 취임식, 제가 직접 가겠습니다.\n안녕하세요. 새 회장, 한서연입니다.\n네가 왜 거기서 나와?\n며, 며늘아... 우리 가족이잖니?\n가족이요? 아침에 주신 봉투, 돌려드릴게요.\n퇴직금에 보태세요. 최 이사님, 오늘부로 해임입니다.\n어머니, 전 처음부터 알고 있었어요.",
+      "youtube": {
+        "titles": [
+          "구박하던 며느리가 회사 새 회장이었다 #shorts",
+          "\"창피하니까 나오지 마\" 그날 오후, 회의실 문이 열렸다",
+          "며느리에게 돈 봉투 던진 시어머니의 최후",
+          "시어머니가 던진 봉투, 회의실에서 그대로 돌려줬다",
+          "남편은 처음부터 다 알고 있었다"
+        ],
+        "hashtags": "#쇼츠드라마 #막장드라마 #시어머니 #며느리 #사이다 #반전 #AI드라마 #shorts",
+        "pinnedComment": "여러분이 서연이라면 시어머니를 해임했을까요, 한 번 더 기회를 줬을까요?\n댓글로 알려주세요!"
+      }
+    };
+    const SAMPLES = { chair: STORY_CHAIR, dad: STORY_DAD, office: DEFAULT_DATA };
 
     // 무료 영상 변환 사이트 목록
     const FREE_VIDEO_SITES = [
@@ -1422,9 +1518,7 @@
       };
 
       try {
-        const result = await fetchGeminiWithBackoff(payload);
-        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error("Empty response");
+        const text = await fetchGeminiWithBackoff(payload);
 
         const parsed = JSON.parse(text);
         if (!parsed.scenes?.length) throw new Error("No scenes");
@@ -1453,45 +1547,67 @@
     }
 
     function geminiErrorMessage(err) {
-      if ([400, 401, 403].includes(err.status)) return "Gemini가 요청을 거부했습니다. API 키가 정확한지 확인해 주세요.";
-      if (err.status === 404) return "Gemini 모델을 찾을 수 없습니다. 모델 이름이 바뀌었을 수 있습니다.";
-      if (err.status === 429) return "Gemini 사용 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.";
-      if (err instanceof TypeError) return "Gemini와 연결이 끊겼습니다. 생성이 끝날 때까지 이 화면을 켜 두고, 와이파이에서 다시 시도해 주세요.";
-      return "AI 생성 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+      let msg = "AI 생성 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+      if ([400, 401, 403].includes(err.status)) msg = "Gemini가 요청을 거부했습니다. API 키가 정확한지 확인해 주세요.";
+      else if (err.status === 404) msg = "Gemini 모델을 찾을 수 없습니다. 모델 이름이 바뀌었을 수 있습니다.";
+      else if (err.status === 429) msg = "Gemini 사용 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.";
+      else if (err.status >= 500) msg = "Gemini 서버가 붐빕니다. 몇 분 뒤 다시 시도해 주세요.";
+      else if (err instanceof TypeError) msg = "Gemini와 연결이 끊겼습니다. 생성이 끝날 때까지 이 화면을 켜 두고, 와이파이에서 다시 시도해 주세요.";
+      // 화면 캡처만으로 원인을 알 수 있게 상세 내용을 붙이되, 키는 가림
+      const key = getGeminiKey();
+      let detail = String(err.message || err.name).slice(0, 300);
+      if (key) detail = detail.split(key).join("(키)");
+      return `${msg} [상세: ${detail}]`;
     }
 
-    async function fetchGeminiWithBackoff(payload, maxRetries = 4) {
-      const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
+    // 스트리밍으로 받아 긴 응답을 기다리는 동안 연결이 끊기지 않게 함
+    async function requestGemini(model, payload) {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": getGeminiKey() },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        const error = new Error(`${response.status} ${body?.error?.message || ""}`);
+        error.status = response.status;
+        throw error;
+      }
+      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = "", text = "", finish = "";
+      const readLine = line => {
+        if (!line.startsWith("data:")) return;
+        const candidate = JSON.parse(line.slice(5)).candidates?.[0];
+        finish = candidate?.finishReason || finish;
+        (candidate?.content?.parts || []).forEach(p => { if (p.text && !p.thought) text += p.text; });
+      };
+      for (;;) {
+        const { done, value } = await reader.read();
+        buffer += value || "";
+        const lines = buffer.split(/\r?\n/);
+        buffer = done ? "" : lines.pop();
+        lines.forEach(readLine);
+        if (text) document.getElementById("gen-btn-text").textContent = `AI 구성 생성 중... ${text.length}자`;
+        if (done) break;
+      }
+      if (!text || (finish && finish !== "STOP")) throw new Error(`응답이 완성되지 않음 (${finish || "빈 응답"})`);
+      return text;
+    }
 
-      let delay = 1000;
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    // 기본 모델이 붐비거나 한도를 넘으면 가벼운 모델로 다시 시도
+    async function fetchGeminiWithBackoff(payload) {
+      const models = ["gemini-flash-latest", "gemini-flash-latest", "gemini-flash-lite-latest"];
+      let lastError;
+      for (let i = 0; i < models.length; i++) {
         try {
-          const response = await fetch(apiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": getGeminiKey() },
-            body: JSON.stringify(payload)
-          });
-
-          if (!response.ok) {
-            if (attempt < maxRetries && (response.status === 429 || response.status >= 500)) {
-              await new Promise(res => setTimeout(res, delay));
-              delay *= 2;
-              continue;
-            }
-            const error = new Error(`HTTP ${response.status}`);
-            error.status = response.status;
-            throw error;
-          }
-          return await response.json();
+          return await requestGemini(models[i], payload);
         } catch (err) {
-          if (!err.status && attempt < maxRetries) {
-            await new Promise(res => setTimeout(res, delay));
-            delay *= 2;
-            continue;
-          }
-          throw err;
+          if ([400, 401, 403].includes(err.status)) throw err;
+          lastError = err;
+          if (i < models.length - 1) await new Promise(res => setTimeout(res, 1500 * (i + 1)));
         }
       }
+      throw lastError;
     }
 
     function setGeneratingUI(loading) {
