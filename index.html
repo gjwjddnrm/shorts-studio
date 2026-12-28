@@ -1336,6 +1336,13 @@
         showBanner("AI 생성을 쓰려면 Gemini API 키가 필요합니다. 키를 저장한 뒤 다시 눌러주세요.", "error");
         return;
       }
+      const keyProblem = geminiKeyProblem();
+      if (keyProblem) {
+        openApiModal();
+        showBanner(keyProblem, "error");
+        showToast(keyProblem);
+        return;
+      }
       if (!confirmReplace()) return;
 
       // 재생 중이면 정지
@@ -1432,14 +1439,24 @@
     }
 
     function getGeminiKey() {
-      return document.getElementById("gemini-api-key").value.trim();
+      // 복사할 때 섞이는 공백, 줄바꿈, 보이지 않는 문자 제거
+      return document.getElementById("gemini-api-key").value.replace(/[\s\u200B-\u200D\u2060\uFEFF]/g, "");
+    }
+
+    // 키 값에 문제가 있으면 안내 문구를, 없으면 빈 문자열을 반환
+    function geminiKeyProblem() {
+      const key = getGeminiKey();
+      if (/^(\.{3}|…)/.test(key)) return "키의 끝 4자리만 붙여 넣으셨어요. AI Studio에서 겹친 네모(복사) 아이콘을 눌러 전체 키를 복사해 주세요.";
+      if (/[^A-Za-z0-9._-]/.test(key)) return "Gemini 키에 한글이나 특수문자가 섞여 있습니다. 칸을 비우고 AI Studio의 복사 아이콘으로 다시 복사해 주세요.";
+      if (key && key.length < 30) return "Gemini 키가 너무 짧습니다. AI Studio의 복사 아이콘으로 전체 키를 복사해 주세요.";
+      return "";
     }
 
     function geminiErrorMessage(err) {
       if ([400, 401, 403].includes(err.status)) return "Gemini가 요청을 거부했습니다. API 키가 정확한지 확인해 주세요.";
       if (err.status === 404) return "Gemini 모델을 찾을 수 없습니다. 모델 이름이 바뀌었을 수 있습니다.";
       if (err.status === 429) return "Gemini 사용 한도를 넘었습니다. 잠시 후 다시 시도해 주세요.";
-      if (err instanceof TypeError) return "Gemini에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.";
+      if (err instanceof TypeError) return "Gemini와 연결이 끊겼습니다. 생성이 끝날 때까지 이 화면을 켜 두고, 와이파이에서 다시 시도해 주세요.";
       return "AI 생성 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
     }
 
@@ -1520,6 +1537,11 @@
     }
 
     function saveApiKeys() {
+      const keyProblem = geminiKeyProblem();
+      if (keyProblem) {
+        showToast(keyProblem);
+        return;
+      }
       try {
         localStorage.setItem("shorts_gemini_key", getGeminiKey());
         localStorage.setItem("shorts_fal_key", document.getElementById("fal-api-key").value.trim());
@@ -1563,7 +1585,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.add("opacity-0", "translate-y-3");
         toast.classList.remove("opacity-100", "translate-y-0");
-      }, 2400);
+      }, Math.max(2400, msg.length * 90));
     }
 
     function escapeHtml(str) {
